@@ -1,0 +1,41 @@
+
+name: Telegram Gift Tracker
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  gift-tracker:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Gift Tracker
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python gift_tracker.py
+
+      - name: Save gift history
+        run: |
+          git config user.name "Gift Tracker"
+          git config user.email "actions@github.com"
+          git add data/gifts.json
+          git diff --cached --quiet || (
+            git commit -m "Update gift history"
+            git push
+          )
