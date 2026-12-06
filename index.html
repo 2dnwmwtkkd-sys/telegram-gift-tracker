@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift Tracker</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#fff;font-family:Arial,sans-serif;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+h1{font-size:25px;margin:0}
+small{color:#8993aa}
+.card{background:#151d32;border:1px solid #26324b;border-radius:16px;padding:18px;margin-bottom:15px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.number{font-size:28px;font-weight:bold;margin-top:12px}
+button{border:0;border-radius:12px;padding:14px;color:white;font-size:15px;font-weight:bold;width:100%;margin-top:10px}
+.start{background:#16a36a}
+.stop{background:#d34b58}
+.status{color:#f0bd55;font-weight:bold}
+.item{padding:13px 0;border-bottom:1px solid #29334a}
+.item:last-child{border:0}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>🎁 Gift Tracker</h1>
+    <small>Telegram Gift Monitoring</small>
+  </div>
+  <span>● <small>ПРОТОТИП</small></span>
+</header>
+
+<div class="card">
+  <small>СОСТОЯНИЕ ПАРСЕРА</small>
+  <h2 class="status" id="status">Остановлен</h2>
+  <button class="start" onclick="toggle(true)">▶ Запустить</button>
+  <button class="stop" onclick="toggle(false)">■ Остановить</button>
+</div>
+
+<div class="stats">
+  <div class="card">
+    <small>Найдено подарков</small>
+    <div class="number" id="count">0</div>
+  </div>
+  <div class="card">
+    <small>Новых коллекций</small>
+    <div class="number">0</div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>📦 Последние находки</h3>
+  <div id="gifts">
+    <small>Пока нет данных. Ожидается подключение парсера.</small>
+  </div>
+</div>
+
+<div class="card">
+  <h3>⚙️ Настройки</h3>
+  <div class="item">Автоматический мониторинг</div>
+  <div class="item">Telegram уведомления</div>
+  <div class="item">История подарков</div>
+  <small>Настройки будут подключены на следующем этапе.</small>
+</div>
+
+<script>
+function toggle(active){
+ document.getElementById('status').textContent =
+ active ? 'Включен (демо)' : 'Остановлен (демо)';
+ document.getElementById('status').style.color =
+ active ? '#35d99a' : '#f0bd55';
+}
+</script>
+</body>
+</html>
